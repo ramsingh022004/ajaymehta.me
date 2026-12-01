@@ -38,13 +38,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Dark Mode Toggle Functionality ---
     const darkModeSwitch = document.getElementById('dark-mode-switch');
     
-    const currentTheme = localStorage.getItem('theme');
-    if (currentTheme) {
-        document.documentElement.setAttribute('data-theme', currentTheme);
-        if (currentTheme === 'dark') {
-            darkModeSwitch.checked = true;
-        }
-    }
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    darkModeSwitch.checked = currentTheme === 'dark';
 
     darkModeSwitch.addEventListener('change', function(e) {
         if (e.target.checked) {
