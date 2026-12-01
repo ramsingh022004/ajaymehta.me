@@ -5,84 +5,68 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Contact Ajay Yadav.">
     <meta name="author" content="Ajay Yadav">
-    
     <title>Ajay Yadav - Contact</title>
-    
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/contact.css">
-    
     <link rel="icon" href="data:,">
 </head>
 <body class="contact-page-body">
-
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <header class="main-header">
         <div class="container">
-            <a href="/" class="logo" aria-label="Homepage">
-                <i class="ph-bold ph-fleur-de-lis"></i>
-                <span class="site-name">Ajay Yadav</span>
-            </a>
+            <a href="/" class="logo" aria-label="Homepage"><span class="logo-mark" aria-hidden="true">✳</span><span class="site-name">Ajay Yadav</span></a>
+            <nav class="desktop-nav" aria-label="Main navigation">
+                <a href="/about.html">About Me</a>
+                <a href="/motive.html">Motive</a>
+                <a href="/contact.html" class="active-page" aria-current="page">Contact</a>
+            </nav>
             <button id="menu-btn" class="menu-btn" aria-label="Open Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu-drawer">
-                <span class="line line-1"></span>
-                <span class="line line-2"></span>
-                <span class="line line-3"></span>
+                <span class="line line-1"></span><span class="line line-2"></span><span class="line line-3"></span>
             </button>
         </div>
     </header>
-
     <div id="drawer-overlay" class="drawer-overlay"></div>
     <nav id="menu-drawer" class="menu-drawer" aria-label="Main navigation" aria-hidden="true" inert>
         <button id="close-btn" class="close-btn" aria-label="Close Menu">&times;</button>
         <ul>
-            <li><a href="/about.html"><i class="ph ph-user"></i>About Me</a></li>
-            <li><a href="/motive.html"><i class="ph ph-lightbulb"></i>Motive of the Page</a></li>
-            <li><a href="/contact.html" class="active-page"><i class="ph ph-paper-plane-tilt"></i>Contact Us</a></li>
-            <li><a href="/index.html"><i class="ph ph-books"></i>Home</a></li>
+            <li><a href="/about.html"><i class="ph ph-user" aria-hidden="true"></i>About Me</a></li>
+            <li><a href="/motive.html"><i class="ph ph-lightbulb" aria-hidden="true"></i>Motive of the Page</a></li>
+            <li><a href="/contact.html" class="active-page" aria-current="page"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>Contact Us</a></li>
+            <li><a href="/index.html"><i class="ph ph-books" aria-hidden="true"></i>Home</a></li>
         </ul>
         <div class="dark-mode-toggle">
-            <label for="dark-mode-switch">Dark Mode</label>
-            <label class="switch">
-                <input type="checkbox" id="dark-mode-switch">
-                <span class="slider"></span>
-            </label>
+            <label for="dark-mode-switch">Light theme</label>
+            <label class="switch"><input type="checkbox" id="dark-mode-switch" aria-label="Use light theme"><span class="slider"></span></label>
         </div>
     </nav>
-    
-    <div class="background-layers" aria-hidden="true">
-        <div class="bg-image-base"></div>
-        <div class="bg-image-overlay"></div>
-    </div>
-
-    <main class="contact-container">
-        <div class="contact-hero reveal-on-scroll">
+    <main id="main-content" class="contact-container">
+        <section class="contact-hero reveal-on-scroll">
             <span class="eyebrow">Say hello</span>
             <h1>Let's connect.</h1>
             <p>From a place of contemplation to a world of ideas, every great journey begins with a simple conversation.</p>
-        </div>
-
-        <div class="contact-grid">
-            <div class="grid-card mission-card reveal-on-scroll">
-                <i class="ph-bold ph-rocket-launch"></i>
+        </section>
+        <section class="contact-grid" aria-label="Ways to get in touch">
+            <article class="grid-card mission-card card-light reveal-on-scroll">
+                <i class="ph-bold ph-rocket-launch" aria-hidden="true"></i>
                 <h2>Our Mission</h2>
                 <p>To share knowledge generously and gain wisdom openly, fostering a community of learners and creators without borders.</p>
-            </div>
-            <div class="grid-card email-card reveal-on-scroll">
-                <i class="ph-bold ph-envelope-simple"></i>
+            </article>
+            <article class="grid-card email-card card-light reveal-on-scroll">
+                <i class="ph-bold ph-envelope-simple" aria-hidden="true"></i>
                 <h2>Primary Contact</h2>
                 <p>For all inquiries, collaborations, and conversations, please reach out via email.</p>
                 <a href="mailto:admin@ajayyadav.app" class="email-button">admin@ajayyadav.app</a>
-            </div>
-            <div class="grid-card social-card reveal-on-scroll">
-                <i class="ph-bold ph-chat-circle-text"></i>
+            </article>
+            <article class="grid-card social-card card-light reveal-on-scroll">
+                <i class="ph-bold ph-chat-circle-text" aria-hidden="true"></i>
                 <h2>Good conversations</h2>
                 <p>Have an idea, a question, or simply something on your mind? I’d love to hear from you.</p>
                 <a href="mailto:admin@ajayyadav.app" class="email-button">Write me a note</a>
-            </div>
-        </div>
+            </article>
+        </section>
     </main>
-
-    <footer class="main-footer">
-        <p>&copy; 2026 Ajay Yadav. All rights reserved.</p>
-    </footer>
-    <script src="/scripts/main.js"></script>
+    <footer class="main-footer"><p>&copy; 2026 Ajay Yadav. All rights reserved.</p></footer>
+    <script src="/scripts/main.js" defer></script>
 </body>
 </html>

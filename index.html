@@ -5,106 +5,91 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="A personal blog by Ajay Yadav about knowledge, wisdom, and life's journey from Rajasthan.">
     <meta name="author" content="Ajay Yadav">
-    
     <title>Ajay Yadav - Home</title>
-    
     <link rel="stylesheet" href="/styles/main.css">
     <meta name="theme-color" content="#090d16">
     <link rel="icon" href="data:,">
 </head>
 <body>
-
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <header class="main-header">
         <div class="container">
             <a href="/" class="logo" aria-label="Homepage">
-                <i class="ph-bold ph-fleur-de-lis"></i>
+                <span class="logo-mark" aria-hidden="true">✳</span>
                 <span class="site-name">Ajay Yadav</span>
             </a>
+            <nav class="desktop-nav" aria-label="Main navigation">
+                <a href="/about.html">About Me</a>
+                <a href="/motive.html">Motive</a>
+                <a href="/contact.html">Contact</a>
+            </nav>
             <button id="menu-btn" class="menu-btn" aria-label="Open Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu-drawer">
-                <span class="line line-1"></span>
-                <span class="line line-2"></span>
-                <span class="line line-3"></span>
+                <span class="line line-1"></span><span class="line line-2"></span><span class="line line-3"></span>
             </button>
         </div>
     </header>
-
     <div id="drawer-overlay" class="drawer-overlay"></div>
     <nav id="menu-drawer" class="menu-drawer" aria-label="Main navigation" aria-hidden="true" inert>
         <button id="close-btn" class="close-btn" aria-label="Close Menu">&times;</button>
         <ul>
-            <li><a href="/about.html"><i class="ph ph-user"></i>About Me</a></li>
-            <li><a href="/motive.html"><i class="ph ph-lightbulb"></i>Motive of the Page</a></li>
-            <li><a href="/contact.html"><i class="ph ph-paper-plane-tilt"></i>Contact Us</a></li>
-            <li><a href="/index.html"><i class="ph ph-books"></i>Home</a></li>
+            <li><a href="/about.html"><i class="ph ph-user" aria-hidden="true"></i>About Me</a></li>
+            <li><a href="/motive.html"><i class="ph ph-lightbulb" aria-hidden="true"></i>Motive of the Page</a></li>
+            <li><a href="/contact.html"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>Contact Us</a></li>
+            <li><a href="/index.html" class="active-page"><i class="ph ph-books" aria-hidden="true"></i>Home</a></li>
         </ul>
         <div class="dark-mode-toggle">
-            <label for="dark-mode-switch">Dark Mode</label>
+            <label for="dark-mode-switch">Light theme</label>
             <label class="switch">
-                <input type="checkbox" id="dark-mode-switch">
+                <input type="checkbox" id="dark-mode-switch" aria-label="Use light theme">
                 <span class="slider"></span>
             </label>
         </div>
     </nav>
-
-    <div class="background-pattern"></div>
-
-    <main class="container content-grid">
-        <section class="hero-section glass-card reveal-on-scroll">
+    <main id="main-content" class="container content-grid">
+        <section class="hero-section" aria-labelledby="hero-title">
+            <canvas class="hero-canvas" aria-hidden="true"></canvas>
             <div class="hero-content">
                 <span class="eyebrow">Notes on life, learning &amp; perspective</span>
-                <h1 class="animated-heading">A life shaped by where we begin.</h1>
-                <p class="medium-font">
-                    <span class="highlight-name">I’m Ajay Yadav,</span> from Mundru, a village in the arid and majestic landscape of Rajasthan—a place of vibrant culture, harsh climate, and unwavering spirit.
-                </p>
+                <h1 id="hero-title" class="animated-heading"><span>A life shaped</span><span>by where <em>we begin.</em></span></h1>
+                <p class="medium-font"><span class="highlight-name">I’m Ajay Yadav,</span> from Mundru, a village in the arid and majestic landscape of Rajasthan—a place of vibrant culture, harsh climate, and unwavering spirit.</p>
             </div>
-            <a href="#introduction" class="scroll-down">
-                <i class="ph ph-arrow-down"></i>
-            </a>
+            <span class="hero-meta mono" aria-hidden="true">MUNDRU &nbsp;·&nbsp; RAJASTHAN</span>
+            <a href="#introduction" class="scroll-down" aria-label="Scroll to introduction"><i class="ph ph-arrow-down" aria-hidden="true"></i></a>
         </section>
-
-        <article id="introduction" class="content-section glass-card reveal-on-scroll">
-            <img src="/images/man-7628305.jpg" alt="An illustration of a man looking out over a landscape" class="content-image">
+        <article id="introduction" class="content-section card-light reveal-on-scroll">
+            <img src="/images/man-7628305.jpg" alt="An illustration of a man looking out over a landscape" class="content-image" width="1920" height="1280" loading="lazy" decoding="async">
             <div class="card-text">
-                <p class="small-font">
-                    His connection to this place underscores a truth that applies to all of us: the environment we grow up in—its challenges, its beauty, and its traditions—fundamentally shapes our character, resilience, and the quiet strength we carry into the world. Our roots are the invisible foundation upon which we build our lives.
-                </p>
+                <p class="small-font">His connection to this place underscores a truth that applies to all of us: the environment we grow up in—its challenges, its beauty, and its traditions—fundamentally shapes our character, resilience, and the quiet strength we carry into the world. Our roots are the invisible foundation upon which we build our lives.</p>
             </div>
         </article>
-
-        <article id="purpose" class="content-section glass-card reveal-on-scroll">
-            <img src="/images/sunset-7133867.jpg" alt="A beautiful sunset over a beach in Rajasthan" class="content-image">
-             <div class="card-text">
+        <article id="purpose" class="content-section card-light reveal-on-scroll">
+            <img src="/images/sunset-7133867.jpg" alt="A beautiful sunset over a beach in Rajasthan" class="content-image" width="1280" height="853" loading="lazy" decoding="async">
+            <div class="card-text">
                 <h2>Knowledge shared. Wisdom gained.</h2>
-                <p class="medium-font">
-                    This website exists to share knowledge generously and to gain wisdom openly, recognizing that our collective growth is rooted in both giving and learning.
-                </p>
+                <p class="medium-font">This website exists to share knowledge generously and to gain wisdom openly, recognizing that our collective growth is rooted in both giving and learning.</p>
             </div>
         </article>
-
-        <section id="contact" class="content-section glass-card reveal-on-scroll">
+        <section id="contact" class="content-section card-light reveal-on-scroll">
             <div class="card-text">
+                <span class="eyebrow">Open correspondence</span>
                 <h2>Start a conversation.</h2>
-                <div class="contact-box">
-                    <i class="ph ph-envelope-simple"></i>
-                    <a href="mailto:admin@ajayyadav.app">admin@ajayyadav.app</a>
-                </div>
+                <div class="contact-box"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:admin@ajayyadav.app">admin@ajayyadav.app</a></div>
             </div>
         </section>
-
-        <article id="latest" class="content-section glass-card reveal-on-scroll">
+        <article id="latest" class="content-section card-light reveal-on-scroll">
             <div class="card-text">
                 <span class="eyebrow">From the journal</span>
                 <h2>My first post.</h2>
                 <p class="small-font">A first note from Ajay Yadav.</p>
-                <a class="latest-post-link" href="/posts/my-first-post.html">Read the post <i class="ph ph-arrow-right"></i></a>
+                <a class="latest-post-link" href="/posts/my-first-post.html">Read the post <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
             </div>
         </article>
     </main>
-
     <footer class="main-footer">
         <p>&copy; 2026 Ajay Yadav. All rights reserved.</p>
+        <a href="mailto:admin@ajayyadav.app">Get in touch <span aria-hidden="true">↗</span></a>
     </footer>
-
-    <script src="/scripts/main.js"></script>
+    <script src="/scripts/main.js" defer></script>
 </body>
 </html>

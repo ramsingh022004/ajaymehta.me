@@ -11,16 +11,18 @@
     <link rel="icon" href="data:,">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <header class="main-header">
         <div class="container">
-            <a href="/" class="logo" aria-label="Homepage">
-                <i class="ph-bold ph-fleur-de-lis"></i>
-                <span class="site-name">Ajay Yadav</span>
-            </a>
+            <a href="/" class="logo" aria-label="Homepage"><span class="logo-mark" aria-hidden="true">✳</span><span class="site-name">Ajay Yadav</span></a>
+            <nav class="desktop-nav" aria-label="Main navigation">
+                <a href="/about.html">About Me</a>
+                <a href="/motive.html">Motive</a>
+                <a href="/contact.html">Contact</a>
+            </nav>
             <button id="menu-btn" class="menu-btn" aria-label="Open Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu-drawer">
-                <span class="line line-1"></span>
-                <span class="line line-2"></span>
-                <span class="line line-3"></span>
+                <span class="line line-1"></span><span class="line line-2"></span><span class="line line-3"></span>
             </button>
         </div>
     </header>
@@ -28,37 +30,31 @@
     <nav id="menu-drawer" class="menu-drawer" aria-label="Main navigation" aria-hidden="true" inert>
         <button id="close-btn" class="close-btn" aria-label="Close Menu">&times;</button>
         <ul>
-            <li><a href="/about.html"><i class="ph ph-user"></i>About Me</a></li>
-            <li><a href="/motive.html"><i class="ph ph-lightbulb"></i>Motive of the Page</a></li>
-            <li><a href="/contact.html"><i class="ph ph-paper-plane-tilt"></i>Contact Us</a></li>
-            <li><a href="/index.html"><i class="ph ph-books"></i>Home</a></li>
+            <li><a href="/about.html"><i class="ph ph-user" aria-hidden="true"></i>About Me</a></li>
+            <li><a href="/motive.html"><i class="ph ph-lightbulb" aria-hidden="true"></i>Motive of the Page</a></li>
+            <li><a href="/contact.html"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>Contact Us</a></li>
+            <li><a href="/index.html"><i class="ph ph-books" aria-hidden="true"></i>Home</a></li>
         </ul>
         <div class="dark-mode-toggle">
-            <label for="dark-mode-switch">Dark Mode</label>
-            <label class="switch">
-                <input type="checkbox" id="dark-mode-switch">
-                <span class="slider"></span>
-            </label>
+            <label for="dark-mode-switch">Light theme</label>
+            <label class="switch"><input type="checkbox" id="dark-mode-switch" aria-label="Use light theme"><span class="slider"></span></label>
         </div>
     </nav>
-
-    <main class="post-container reveal-on-scroll">
-        <a class="post-back-link" href="/"><i class="ph ph-arrow-left"></i> Back to home</a>
+    <main id="main-content" class="post-container reveal-on-scroll">
+        <a class="post-back-link" href="/"><i class="ph ph-arrow-left" aria-hidden="true"></i> Back to home</a>
         <article class="post-card">
             <header class="post-header">
                 <span class="eyebrow">Notes from Ajay</span>
                 <h1>My first post.</h1>
                 <p class="post-deck">A first note from Ajay Yadav.</p>
             </header>
-            <img class="post-image" src="/images/notepad-1558811_1920.jpg" alt="A blank notepad and pencil on a wooden desk">
+            <img class="post-image" src="/images/notepad-1558811_1920.jpg" alt="A blank notepad and pencil on a wooden desk" width="1920" height="1276" fetchpriority="high" decoding="async">
             <div class="post-content">
                 <p>This content is being served from a private GitHub repo by a Cloudflare Worker.</p>
             </div>
         </article>
     </main>
-    <footer class="main-footer">
-        <p>&copy; 2026 Ajay Yadav. All rights reserved.</p>
-    </footer>
-    <script src="/scripts/main.js"></script>
+    <footer class="main-footer"><p>&copy; 2026 Ajay Yadav. All rights reserved.</p></footer>
+    <script src="/scripts/main.js" defer></script>
 </body>
 </html>

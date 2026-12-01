@@ -1,23 +1,27 @@
-.motive-container { padding: calc(var(--header-height) + 3.5rem) 1.5rem 5rem; }
-.blueprint-card { width: min(1050px, 100%); margin: 0 auto; padding: clamp(1.2rem, 5vw, 3.5rem); border: 1px solid var(--border); border-radius: 28px; background: var(--surface); box-shadow: var(--shadow); backdrop-filter: blur(20px); }
-.motive-hero { margin-bottom: 2rem; text-align: center; }
-.motive-hero h1 { margin-top: 1.7rem; font-size: clamp(2.6rem, 7vw, 4.7rem); }
-.image-container { overflow: hidden; border: 1px solid var(--border); border-radius: 20px; }
-.image-container img { width: 100%; max-height: 430px; object-fit: cover; }
-.ken-burns img { animation: ken-burns 24s ease-in-out infinite alternate; }
-@keyframes ken-burns { to { transform: scale(1.045); } }
-.motive-text { margin: 2.5rem 0; padding: 2rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.motive-text p { max-width: 760px; margin: 0 auto; color: var(--text); font-size: clamp(1rem, 2vw, 1.15rem); line-height: 2; }
-.motive-image { margin-bottom: 2.5rem; }
-.pillars-section { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.pillar-card { padding: 1.6rem; border: 1px solid var(--border); border-radius: 18px; background: color-mix(in srgb, var(--surface-solid) 52%, transparent); text-align: center; transition: transform 220ms ease, border-color 220ms ease, background 220ms ease; }
-.pillar-card:hover { transform: translateY(-5px); border-color: rgba(151, 174, 255, .4); background: var(--accent-soft); }
-.pillar-card i { display: inline-block; margin-bottom: .8rem; color: var(--accent); font-size: 2rem; }
-.pillar-card h3 { margin-bottom: .5rem; font-family: var(--font-display); font-size: 1.6rem; font-weight: 400; }
-.pillar-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+.motive-container { width: min(1050px, calc(100% - 3rem)); margin: 0 auto; padding: clamp(3rem, 8vw, 7rem) 0; }
+.blueprint-card { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; }
+.motive-hero { grid-column: span 12; }
+.motive-hero h1 { margin: 1rem 0 0; font-size: clamp(4.5rem, 10vw, 8rem); }
+.image-container { overflow: hidden; border: 1px solid var(--line); background: var(--ground-raised); }
+.image-container img { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; }
+.motive-text { grid-column: span 7; padding: clamp(1.5rem, 4vw, 3rem) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.motive-text p { margin: 0; color: var(--paper); font-size: clamp(1rem, 1.7vw, 1.15rem); line-height: 1.95; }
+.motive-image { grid-column: span 5; align-self: stretch; }
+.motive-image .image-container, .motive-image img { height: 100%; min-height: 250px; }
+.motive-image img { aspect-ratio: auto; }
+.pillars-section { display: grid; grid-column: span 12; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.pillar-card { min-height: 190px; padding: 1.5rem; }
+.pillar-card i { display: inline-block; margin-bottom: 1.5rem; color: var(--accent); font-size: 1.4rem; font-style: normal; }
+.pillar-card h3 { margin-bottom: .45rem; font-family: var(--font-display); font-size: 2rem; font-weight: 400; }
+.pillar-card p { margin: 0; color: var(--paper); font-size: .85rem; line-height: 1.75; }
 @media (max-width: 700px) {
-    .motive-container { padding: calc(var(--header-height) + 2rem) 1rem 3rem; }
+    .motive-container { width: calc(100% - 2rem); padding-block: 3rem; }
+    .motive-hero h1 { font-size: clamp(4.2rem, 17vw, 6.2rem); }
+    .blueprint-card { grid-template-columns: 1fr; gap: .8rem; }
+    .motive-hero, .motive-text, .motive-image, .pillars-section { grid-column: 1; }
+    .motive-text { padding-block: 1.5rem; }
+    .motive-image .image-container, .motive-image img { min-height: 0; }
+    .motive-image img { aspect-ratio: 1.5; }
     .pillars-section { grid-template-columns: 1fr; }
-    .pillar-card { display: grid; grid-template-columns: 2.8rem 1fr; column-gap: .7rem; text-align: left; }
-    .pillar-card i { grid-row: span 2; align-self: center; margin: 0; }
+    .pillar-card { min-height: 0; }
 }
