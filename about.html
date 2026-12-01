@@ -11,10 +11,8 @@
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/about.css">
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <meta name="theme-color" content="#090d16">
+    <link rel="icon" href="data:,">
 </head>
 <body class="about-page-body">
 
@@ -33,7 +31,7 @@
     </header>
 
     <div id="drawer-overlay" class="drawer-overlay"></div>
-    <nav id="menu-drawer" class="menu-drawer">
+    <nav id="menu-drawer" class="menu-drawer" aria-label="Main navigation" aria-hidden="true" inert>
         <button id="close-btn" class="close-btn" aria-label="Close Menu">&times;</button>
         <ul>
             <li><a href="/about.html" class="active-page"><i class="ph ph-user"></i>About Me</a></li>
@@ -62,16 +60,16 @@
 
             <section class="story-section reveal-on-scroll">
                 <div class="language-toggle">
-                    <button id="lang-hindi" class="active">हिन्दी</button>
+                    <button id="lang-hindi" class="active" aria-pressed="true">हिन्दी</button>
                     <span>/</span>
-                    <button id="lang-english">English</button>
+                    <button id="lang-english" aria-pressed="false">English</button>
                 </div>
 
                 <div class="story-content">
-                    <div id="story-hindi" class="story-text active">
+                    <div id="story-hindi" class="story-text active" aria-hidden="false">
                         <p>हर शख़्स की अपनी एक अनकही कहानी होती है। मैं वो शख़्स हूँ जो चीज़ों को गहराई से देखता है, चुपचाप दुनिया के नज़ारों को अपने भीतर समेटता है। मेरी ज़िंदगी के कुछ पन्ने शांत और विचारों से भरे हैं, तो कुछ जुनून और रचनात्मकता के जोश से। मैं एक साधक हूँ - कभी खोजता, कभी बनाता, और हमेशा नए अर्थ तलाशता। शायद हमारी कहानियाँ कहीं एक-दूसरे से टकराएँ।</p>
                     </div>
-                    <div id="story-english" class="story-text">
+                    <div id="story-english" class="story-text" aria-hidden="true">
                         <p>Every person has an untold story within them. I am someone who observes things deeply, quietly absorbing the world's scenes within. Some pages of my life are calm and thoughtful, while others are filled with the fervor of passion and creativity. I am a seeker—sometimes searching, sometimes creating, and always looking for new meaning. Perhaps our stories will intersect somewhere.</p>
                     </div>
                 </div>

@@ -1,45 +1,21 @@
 document.addEventListener('DOMContentLoaded', () => {
-
-    const hindiBtn = document.getElementById('lang-hindi');
-    const englishBtn = document.getElementById('lang-english');
-    const hindiStory = document.getElementById('story-hindi');
-    const englishStory = document.getElementById('story-english');
-
-    if (hindiBtn && englishBtn && hindiStory && englishStory) {
-
-        hindiBtn.addEventListener('click', () => {
-            hindiStory.classList.add('active');
-            englishStory.classList.remove('active');
-            hindiBtn.classList.add('active');
-            englishBtn.classList.remove('active');
-        });
-
-        englishBtn.addEventListener('click', () => {
-            englishStory.classList.add('active');
-            hindiStory.classList.remove('active');
-            englishBtn.classList.add('active');
-            hindiBtn.classList.remove('active');
-        });
-    }
-
-    // --- Intersection Observer for Fade-in Animations ---
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.1
+    const languageButtons = {
+        hindi: document.getElementById('lang-hindi'),
+        english: document.getElementById('lang-english')
+    };
+    const stories = {
+        hindi: document.getElementById('story-hindi'),
+        english: document.getElementById('story-english')
     };
 
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
+    Object.entries(languageButtons).forEach(([language, button]) => {
+        button?.addEventListener('click', () => {
+            Object.entries(languageButtons).forEach(([key, languageButton]) => {
+                languageButton?.classList.toggle('active', key === language);
+                languageButton?.setAttribute('aria-pressed', String(key === language));
+                stories[key]?.classList.toggle('active', key === language);
+                stories[key]?.setAttribute('aria-hidden', String(key !== language));
+            });
         });
-    }, observerOptions);
-
-    document.querySelectorAll('.reveal-on-scroll').forEach(el => {
-        observer.observe(el);
     });
-
 });

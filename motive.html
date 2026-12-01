@@ -8,12 +8,10 @@
     
     <title>Ajay Yadav - Our Motive</title>
     
+    <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/motive.css">
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="icon" href="data:,">
 </head>
 <body class="motive-page-body">
 
@@ -32,7 +30,7 @@
     </header>
 
     <div id="drawer-overlay" class="drawer-overlay"></div>
-    <nav id="menu-drawer" class="menu-drawer">
+    <nav id="menu-drawer" class="menu-drawer" aria-label="Main navigation" aria-hidden="true" inert>
         <button id="close-btn" class="close-btn" aria-label="Close Menu">&times;</button>
         <ul>
             <li><a href="/about.html"><i class="ph ph-user"></i>About Me</a></li>
@@ -52,6 +50,7 @@
     <main class="motive-container">
         <div class="blueprint-card">
             <section class="motive-hero reveal-on-scroll">
+                <span class="eyebrow">Why this space exists</span>
                 <div class="image-container ken-burns">
                     <img src="/images/blueprint-flag.jpg" alt="A blueprint-style rendering of the Indian flag">
                 </div>
@@ -90,6 +89,9 @@
         </div>
     </main>
 
-    <script src="/scripts/motive.js"></script> 
+    <footer class="main-footer">
+        <p>&copy; 2026 Ajay Yadav. All rights reserved.</p>
+    </footer>
+    <script src="/scripts/main.js"></script>
 </body>
 </html>

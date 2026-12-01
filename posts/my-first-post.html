@@ -3,12 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First Post</title>
+    <meta name="description" content="Ajay Yadav's first post.">
+    <meta name="author" content="Ajay Yadav">
+    <meta name="theme-color" content="#090d16">
+    <title>My First Post — Ajay Yadav</title>
     <link rel="stylesheet" href="/styles/main.css">
+    <link rel="icon" href="data:,">
 </head>
 <body>
-    <h1>This is My First Post!</h1>
-    <p>This content is being served from a private GitHub repo by a Cloudflare Worker.</p>
-    <a href="/">Go back home</a>
+    <header class="main-header">
+        <div class="container">
+            <a href="/" class="logo" aria-label="Homepage">
+                <i class="ph-bold ph-fleur-de-lis"></i>
+                <span class="site-name">Ajay Yadav</span>
+            </a>
+            <button id="menu-btn" class="menu-btn" aria-label="Open Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu-drawer">
+                <span class="line line-1"></span>
+                <span class="line line-2"></span>
+                <span class="line line-3"></span>
+            </button>
+        </div>
+    </header>
+    <div id="drawer-overlay" class="drawer-overlay"></div>
+    <nav id="menu-drawer" class="menu-drawer" aria-label="Main navigation" aria-hidden="true" inert>
+        <button id="close-btn" class="close-btn" aria-label="Close Menu">&times;</button>
+        <ul>
+            <li><a href="/about.html"><i class="ph ph-user"></i>About Me</a></li>
+            <li><a href="/motive.html"><i class="ph ph-lightbulb"></i>Motive of the Page</a></li>
+            <li><a href="/contact.html"><i class="ph ph-paper-plane-tilt"></i>Contact Us</a></li>
+            <li><a href="/index.html"><i class="ph ph-books"></i>Home</a></li>
+        </ul>
+        <div class="dark-mode-toggle">
+            <label for="dark-mode-switch">Dark Mode</label>
+            <label class="switch">
+                <input type="checkbox" id="dark-mode-switch">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </nav>
+
+    <main class="post-container reveal-on-scroll">
+        <a class="post-back-link" href="/"><i class="ph ph-arrow-left"></i> Back to home</a>
+        <article class="post-card">
+            <header class="post-header">
+                <span class="eyebrow">Notes from Ajay</span>
+                <h1>My first post.</h1>
+                <p class="post-deck">A first note from Ajay Yadav.</p>
+            </header>
+            <img class="post-image" src="/images/notepad-1558811_1920.jpg" alt="A blank notepad and pencil on a wooden desk">
+            <div class="post-content">
+                <p>This content is being served from a private GitHub repo by a Cloudflare Worker.</p>
+            </div>
+        </article>
+    </main>
+    <footer class="main-footer">
+        <p>&copy; 2026 Ajay Yadav. All rights reserved.</p>
+    </footer>
+    <script src="/scripts/main.js"></script>
 </body>
 </html>

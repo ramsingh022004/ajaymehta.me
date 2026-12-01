@@ -1,111 +1,64 @@
 document.addEventListener('DOMContentLoaded', () => {
-
-    // --- Menu Drawer Functionality ---
     const menuBtn = document.getElementById('menu-btn');
     const closeBtn = document.getElementById('close-btn');
     const menuDrawer = document.getElementById('menu-drawer');
     const drawerOverlay = document.getElementById('drawer-overlay');
+    const themeSwitch = document.getElementById('dark-mode-switch');
+    const root = document.documentElement;
 
-    const openDrawer = () => {
-        menuDrawer.classList.add('open');
-        drawerOverlay.classList.add('open');
-        menuBtn.setAttribute('aria-expanded', 'true');
-    };
-
-    const closeDrawer = () => {
-        menuDrawer.classList.remove('open');
-        drawerOverlay.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-    };
-
-    menuBtn.addEventListener('click', () => {
-        if (menuDrawer.classList.contains('open')) {
-            closeDrawer();
-        } else {
-            openDrawer();
-        }
-    });
-    
-    closeBtn.addEventListener('click', closeDrawer);
-    drawerOverlay.addEventListener('click', closeDrawer);
-    
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && menuDrawer.classList.contains('open')) {
-            closeDrawer();
-        }
-    });
-
-    // --- Dark Mode Toggle Functionality ---
-    const darkModeSwitch = document.getElementById('dark-mode-switch');
-    
-    const currentTheme = localStorage.getItem('theme') || 'dark';
-    document.documentElement.setAttribute('data-theme', currentTheme);
-    darkModeSwitch.checked = currentTheme === 'dark';
-
-    darkModeSwitch.addEventListener('change', function(e) {
-        if (e.target.checked) {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            localStorage.setItem('theme', 'dark');
-        } else {
-            document.documentElement.setAttribute('data-theme', 'light');
-            localStorage.setItem('theme', 'light');
-        }
-    });
-
-    // --- Typing Animation Functionality ---
-    const animatedHeadings = document.querySelectorAll('.animated-heading');
-
-    const typeEraseLoop = async (element) => {
-        const text = element.getAttribute('data-text');
-        const typingSpeed = 100 + Math.random() * 50;
-        const erasingSpeed = 50;
-        const pauseDuration = 2000;
-
-        while (true) {
-            for (let i = 0; i < text.length; i++) {
-                element.textContent += text.charAt(i);
-                await new Promise(resolve => setTimeout(resolve, typingSpeed));
-            }
-            await new Promise(resolve => setTimeout(resolve, pauseDuration));
-            for (let i = text.length; i > 0; i--) {
-                element.textContent = text.substring(0, i - 1);
-                await new Promise(resolve => setTimeout(resolve, erasingSpeed));
-            }
-            await new Promise(resolve => setTimeout(resolve, 500));
+    const setTheme = (theme) => {
+        root.setAttribute('data-theme', theme);
+        if (themeSwitch) themeSwitch.checked = theme === 'dark';
+        try {
+            localStorage.setItem('theme', theme);
+        } catch (error) {
+            console.warn('Unable to save the selected theme.', error);
         }
     };
 
-    // --- Intersection Observer for Animations ---
-    const observerOptions = {
-        root: null, rootMargin: '0px', threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                if (entry.target.classList.contains('reveal-on-scroll')) {
-                    entry.target.classList.add('visible');
-                }
-                if (entry.target.classList.contains('animated-heading')) {
-                    typeEraseLoop(entry.target);
-                }
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    document.querySelectorAll('.reveal-on-scroll, .animated-heading').forEach(el => {
-        observer.observe(el);
-    });
-
-    // --- NEW: Parallax Effect for Background Pattern ---
-    const backgroundPattern = document.querySelector('.background-pattern');
-    if (backgroundPattern) {
-        window.addEventListener('scroll', () => {
-            const scrollTop = window.pageYOffset;
-            const speed = 0.1;
-            backgroundPattern.style.transform = `translateY(${scrollTop * speed}px)`;
-        });
+    let theme = 'dark';
+    try {
+        theme = localStorage.getItem('theme') || 'dark';
+    } catch (error) {
+        console.warn('Unable to read the saved theme.', error);
     }
+    root.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+    if (themeSwitch) themeSwitch.checked = theme !== 'light';
+    themeSwitch?.addEventListener('change', () => setTheme(themeSwitch.checked ? 'dark' : 'light'));
 
+    const setMenuOpen = (open) => {
+        if (!menuDrawer || !menuBtn || !drawerOverlay) return;
+        menuDrawer.classList.toggle('open', open);
+        drawerOverlay.classList.toggle('open', open);
+        document.body.classList.toggle('menu-open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuDrawer.setAttribute('aria-hidden', String(!open));
+        menuDrawer.inert = !open;
+        if (open) closeBtn?.focus();
+        else menuBtn.focus();
+    };
+
+    menuBtn?.addEventListener('click', () => setMenuOpen(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    closeBtn?.addEventListener('click', () => setMenuOpen(false));
+    drawerOverlay?.addEventListener('click', () => setMenuOpen(false));
+    menuDrawer?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuDrawer?.classList.contains('open')) setMenuOpen(false);
+    });
+
+    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    if (revealElements.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.body.classList.add('reveal-pending');
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    currentObserver.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
+        revealElements.forEach((element) => observer.observe(element));
+    } else {
+        revealElements.forEach((element) => element.classList.add('visible'));
+    }
 });

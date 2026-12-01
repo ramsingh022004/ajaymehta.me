@@ -9,10 +9,8 @@
     <title>Ajay Yadav - Home</title>
     
     <link rel="stylesheet" href="/styles/main.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <meta name="theme-color" content="#090d16">
+    <link rel="icon" href="data:,">
 </head>
 <body>
 
@@ -31,7 +29,7 @@
     </header>
 
     <div id="drawer-overlay" class="drawer-overlay"></div>
-    <nav id="menu-drawer" class="menu-drawer">
+    <nav id="menu-drawer" class="menu-drawer" aria-label="Main navigation" aria-hidden="true" inert>
         <button id="close-btn" class="close-btn" aria-label="Close Menu">&times;</button>
         <ul>
             <li><a href="/about.html"><i class="ph ph-user"></i>About Me</a></li>
@@ -53,9 +51,10 @@
     <main class="container content-grid">
         <section class="hero-section glass-card reveal-on-scroll">
             <div class="hero-content">
-                <h1 class="animated-heading" data-text="Introduction"></h1>
+                <span class="eyebrow">Notes on life, learning &amp; perspective</span>
+                <h1 class="animated-heading">A life shaped by where we begin.</h1>
                 <p class="medium-font">
-                    <span class="highlight-name">Ajay Yadav</span> is from Mundru, a village nestled in the arid and majestic landscape of Rajasthan, a land known for its vibrant culture, harsh climate, and unwavering spirit.
+                    <span class="highlight-name">I’m Ajay Yadav,</span> from Mundru, a village in the arid and majestic landscape of Rajasthan—a place of vibrant culture, harsh climate, and unwavering spirit.
                 </p>
             </div>
             <a href="#introduction" class="scroll-down">
@@ -75,7 +74,7 @@
         <article id="purpose" class="content-section glass-card reveal-on-scroll">
             <img src="/images/sunset-7133867.jpg" alt="A beautiful sunset over a beach in Rajasthan" class="content-image">
              <div class="card-text">
-                <h2 class="animated-heading" data-text="Purpose"></h2>
+                <h2>Knowledge shared. Wisdom gained.</h2>
                 <p class="medium-font">
                     This website exists to share knowledge generously and to gain wisdom openly, recognizing that our collective growth is rooted in both giving and learning.
                 </p>
@@ -84,13 +83,22 @@
 
         <section id="contact" class="content-section glass-card reveal-on-scroll">
             <div class="card-text">
-                <h2 class="animated-heading" data-text="Contact me"></h2>
+                <h2>Start a conversation.</h2>
                 <div class="contact-box">
                     <i class="ph ph-envelope-simple"></i>
                     <a href="mailto:admin@ajayyadav.app">admin@ajayyadav.app</a>
                 </div>
             </div>
         </section>
+
+        <article id="latest" class="content-section glass-card reveal-on-scroll">
+            <div class="card-text">
+                <span class="eyebrow">From the journal</span>
+                <h2>My first post.</h2>
+                <p class="small-font">A first note from Ajay Yadav.</p>
+                <a class="latest-post-link" href="/posts/my-first-post.html">Read the post <i class="ph ph-arrow-right"></i></a>
+            </div>
+        </article>
     </main>
 
     <footer class="main-footer">
