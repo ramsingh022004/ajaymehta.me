@@ -211,7 +211,9 @@ body.reveal-pending .reveal-on-scroll.visible { opacity: 1; transform: translate
 .post-deck { margin-bottom: 0; color: var(--quiet); }
 .post-image { width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; }
 .post-content { max-width: 700px; margin: 0 auto; padding: clamp(1.5rem, 6vw, 3.5rem); }
-.post-content p { margin-bottom: 0; color: var(--paper); font-size: 1.04rem; line-height: 2; }
+.post-content p { margin-bottom: 1.35rem; color: var(--paper); font-size: 1.04rem; line-height: 2; }
+.post-content p:last-child { margin-bottom: 0; }
+.post-content .post-signature { margin-top: 2rem; color: var(--quiet); }
 .custom-cursor { position: fixed; z-index: 60; top: 0; left: 0; width: 28px; height: 28px; transform: translate3d(-50%, -50%, 0); border: 1px solid var(--accent); border-radius: 50%; opacity: 0; pointer-events: none; transition: width 180ms ease, height 180ms ease, opacity 180ms ease; }
 .custom-cursor.is-visible { opacity: .75; }
 .custom-cursor.is-hovering { width: 42px; height: 42px; }
